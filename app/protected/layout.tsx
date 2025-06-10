@@ -1,5 +1,3 @@
-import { DeployButton } from "@/components/deploy-button";
-import { EnvVarWarning } from "@/components/env-var-warning";
 import { AuthButton } from "@/components/auth-button";
 import { ThemeSwitcher } from "@/components/theme-switcher";
 import { hasEnvVars } from "@/lib/utils";
@@ -11,36 +9,34 @@ export default function ProtectedLayout({
   children: React.ReactNode;
 }) {
   return (
-    <main className="min-h-screen flex flex-col items-center">
-      <div className="flex-1 w-full flex flex-col gap-20 items-center">
-        <nav className="w-full flex justify-center border-b border-b-foreground/10 h-16">
-          <div className="w-full max-w-5xl flex justify-between items-center p-3 px-5 text-sm">
+    <main className="min-h-screen bg-gray-50 dark:bg-gray-900">
+      <div className="flex-1 w-full flex flex-col">
+        <nav className="w-full border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm fixed top-0 left-0 z-40">
+          <div className="w-full max-w-7xl mx-auto flex justify-between items-center p-4 px-6">
             <div className="flex gap-5 items-center font-semibold">
-              <Link href={"/"}>Next.js Supabase Starter</Link>
-              <div className="flex items-center gap-2">
-                <DeployButton />
-              </div>
+              <Link
+              href="/protected"
+              className="text-2xl font-bold"
+              style={{ color: "#6c63ff" }}
+              >
+              .Planydy
+              </Link>
             </div>
-            {!hasEnvVars ? <EnvVarWarning /> : <AuthButton />}
+            <div className="flex items-center gap-4">
+              <ThemeSwitcher />
+              {hasEnvVars && <AuthButton />}
+            </div>
           </div>
         </nav>
-        <div className="flex-1 flex flex-col gap-20 max-w-5xl p-5">
+
+        <div className="flex-1 w-full max-w-7xl mx-auto p-6" style={{ paddingTop: "80px" }}>
           {children}
         </div>
 
-        <footer className="w-full flex items-center justify-center border-t mx-auto text-center text-xs gap-8 py-16">
-          <p>
-            Powered by{" "}
-            <a
-              href="https://supabase.com/?utm_source=create-next-app&utm_medium=template&utm_term=nextjs"
-              target="_blank"
-              className="font-bold hover:underline"
-              rel="noreferrer"
-            >
-              Supabase
-            </a>
+        <footer className="border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-center text-xs py-4">
+          <p className="text-gray-600 dark:text-gray-400">
+            © 2024 Planydy - Sistem Manajemen Rencana Studi
           </p>
-          <ThemeSwitcher />
         </footer>
       </div>
     </main>
