@@ -4,9 +4,10 @@ import { signOutAction } from "@/app/actions";
 import Link from "next/link";
 import { User, Settings, LogOut, ChevronDown } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
+import type { User as SupabaseUser } from "@supabase/supabase-js";
 
 interface UserDropdownProps {
-  user: any;
+  user: SupabaseUser;
 }
 
 export default function UserDropdown({ user }: UserDropdownProps) {

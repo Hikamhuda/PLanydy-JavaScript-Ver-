@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Calendar, Plus, MoreVertical, Edit, Trash2 } from 'lucide-react';
+import { Calendar, Edit, Trash2 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { useRouter } from 'next/navigation';
 
@@ -81,16 +81,6 @@ export default function RencanaStudiSidebar({
     } finally {
       setLoading(false);
     }
-  };
-
-  const startNewSemester = () => {
-    setEditingRencana(null);
-    setFormData({
-      semester: Math.max(...rencanaStudi.map(r => r.semester), 0) + 1,
-      tahun_akademik: '2024/2025',
-      target_sks: 24
-    });
-    setShowForm(true);
   };
 
   return (

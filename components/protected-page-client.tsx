@@ -1,8 +1,8 @@
 'use client';
 
 import { useState, useEffect } from "react";
-import { Calendar, BookOpen, TrendingUp, Plus, User, X, GraduationCap, Award, Menu, ChevronLeft, ChevronRight } from "lucide-react";
-import Link from "next/link";
+import { Calendar, BookOpen, Plus, X, GraduationCap, Award } from "lucide-react";
+import type { User as SupabaseUser } from "@supabase/supabase-js";
 import RencanaStudiSidebar from "@/components/rencana-studi-sidebar";
 import MataKuliahSidebar from "@/components/mata-kuliah-sidebar";
 import MataKuliahDiambilPanel from "@/components/mata-kuliah-diambil-panel";
@@ -36,7 +36,7 @@ interface AmbilMatkul {
 }
 
 interface ProtectedPageClientProps {
-  user: any;
+  user: SupabaseUser;
   rencanaStudi: RencanaStudi[];
   mataKuliah: MataKuliah[];
   ambilMatkul: AmbilMatkul[];

@@ -5,9 +5,10 @@ import { createClient } from '@/lib/supabase/client';
 import { useRouter } from 'next/navigation';
 import { User, Mail, Calendar, Shield, Key, Save, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
+import type { User as SupabaseUser } from '@supabase/supabase-js';
 
 interface ProfilePageClientProps {
-  user: any;
+  user: SupabaseUser;
 }
 
 export default function ProfilePageClient({ user }: ProfilePageClientProps) {

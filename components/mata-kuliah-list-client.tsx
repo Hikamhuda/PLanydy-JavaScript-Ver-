@@ -23,7 +23,7 @@ export default function MataKuliahListClient({ mataKuliah }: MataKuliahListClien
   const [searchTerm, setSearchTerm] = useState('');
   const [filterJenis, setFilterJenis] = useState('');
   const [filterSemester, setFilterSemester] = useState('');
-  const [sortBy, setSortBy] = useState('');
+  const [sortBy] = useState('');
 
   useEffect(() => {
     setMounted(true);
@@ -50,7 +50,7 @@ export default function MataKuliahListClient({ mataKuliah }: MataKuliahListClien
   }
 
   // Filter and sort data
-  let filteredData = mataKuliah.filter(matkul => {
+  const filteredData = mataKuliah.filter(matkul => {
     const matchSearch = matkul.nama_matkul.toLowerCase().includes(searchTerm.toLowerCase()) ||
                        matkul.kode_matkul.toLowerCase().includes(searchTerm.toLowerCase());
     const matchJenis = !filterJenis || matkul.jenis_matkul === filterJenis;

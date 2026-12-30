@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { BookOpen, Search, Filter } from 'lucide-react';
+import { BookOpen, Search } from 'lucide-react';
 import Link from 'next/link';
 
 interface MataKuliah {
@@ -19,7 +19,7 @@ interface MataKuliahSidebarProps {
   userId: string;
 }
 
-export default function MataKuliahSidebar({ mataKuliah, userId }: MataKuliahSidebarProps) {
+export default function MataKuliahSidebar({ mataKuliah }: MataKuliahSidebarProps) {
   const [mounted, setMounted] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [filterJenis, setFilterJenis] = useState<string>('all');

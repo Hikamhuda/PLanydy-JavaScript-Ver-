@@ -1,8 +1,6 @@
-import { signOutAction } from "@/app/actions";
 import Link from "next/link";
 import { Button } from "./ui/button";
 import { createClient } from "@/lib/supabase/server";
-import { User, Settings, LogOut } from "lucide-react";
 import UserDropdown from "./user-dropdown";
 
 export async function AuthButton() {

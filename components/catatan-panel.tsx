@@ -73,7 +73,7 @@ export default function CatatanPanel({ userId }: CatatanPanelProps) {
       setNewNote({ title: '', content: '' });
       setIsAddingNote(false);
     } catch (error) {
-      console.error('Error creating note:', error);
+      console.error('Error creating note :', error);
     }
   };
 
@@ -105,7 +105,7 @@ export default function CatatanPanel({ userId }: CatatanPanelProps) {
 
   // Delete note
   const deleteNote = async (noteId: number) => {
-    if (!confirm('Apakah Anda yakin ingin menghapus catatan ini?')) return;
+    if (!confirm('Apakah Anda yakin ingin menghapus catatan ini ?')) return;
 
     try {
       const { error } = await supabase
@@ -303,7 +303,7 @@ export default function CatatanPanel({ userId }: CatatanPanelProps) {
                 ) : (
                   <>
                     <p>Belum ada catatan</p>
-                    <p className="text-sm">Klik tombol "Tambah" untuk membuat catatan pertama</p>
+                    <p className="text-sm">Klik tombol &quot;Tambah&quot; untuk membuat catatan pertama</p>
                   </>
                 )}
               </div>
